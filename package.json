@@ -1,0 +1,56 @@
+{
+  "name": "epub-reader",
+  "productName": "EPUB Reader",
+  "version": "0.1.0",
+  "description": "Desktop EPUB reader for Windows",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "dist": "electron-builder --win nsis",
+    "icon": "node tools/make-icon.js"
+  },
+  "build": {
+    "appId": "land.ras.epubreader",
+    "productName": "EPUB Reader",
+    "files": [
+      "src/**/*",
+      "node_modules/foliate-js/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "fileAssociations": [
+      {
+        "ext": "epub",
+        "name": "EPUB Book",
+        "description": "EPUB Book",
+        "role": "Viewer",
+        "icon": "icon.ico"
+      }
+    ]
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "foliate-js": "github:johnfactotum/foliate-js",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.65.2",
+    "yazl": "^3.3.1"
+  }
+}
